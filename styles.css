@@ -122,3 +122,7 @@
 #plant-info button:hover{
 	background-color:#CCCCCC;
 }
+
+.style-msg{
+	color:red;
+}

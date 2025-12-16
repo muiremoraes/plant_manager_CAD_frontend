@@ -4,8 +4,9 @@ async function loginUser() {
 
     const username = document.getElementById("username").value;
     const password = document.getElementById("password").value;
+	console.log(JSON.stringify({ username, password }));
 
-    const res = await fetch("http://127.0.0.1:3000/login", {
+    const res = await fetch("https://plant-manager-cad.onrender.com/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password })
@@ -27,7 +28,7 @@ async function registerUser() {
     const email = document.getElementById("regEmail").value;
     const password = document.getElementById("regPassword").value;
 
-    const res = await fetch("http://127.0.0.1:3000/register", {
+    const res = await fetch("https://plant-manager-cad.onrender.com/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, email, password })
@@ -53,7 +54,7 @@ function logout() {
 async function fetchPlants() {
     const token = localStorage.getItem("token");
 
-    const res = await fetch("http://127.0.0.1:3000/plants", {
+    const res = await fetch("https://plant-manager-cad.onrender.com/plants", {
         headers: { "Authorization": "Bearer " + token }
     });
 
@@ -100,7 +101,7 @@ async function addPlant() {
 	const watered = document.getElementById("plantWatered").checked;
     const notes = document.getElementById("plantNote").value; 
 
-    const res = await fetch("http://127.0.0.1:3000/plants", {
+    const res = await fetch("https://plant-manager-cad.onrender.com/plants", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -144,7 +145,7 @@ async function editPlant(id) {
     if (height) body.height = parseFloat(height);
 	if (notes) body.notes = notes;
 
-    const res = await fetch(`http://127.0.0.1:3000/plants/${id}`, {
+    const res = await fetch(`https://plant-manager-cad.onrender.com/plants/${id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -163,7 +164,7 @@ async function editPlant(id) {
 async function deletePlant(id) {
     const token = localStorage.getItem("token");
 
-    const res = await fetch(`http://127.0.0.1:3000/plants/${id}`, {
+    const res = await fetch(`https://plant-manager-cad.onrender.com/plants/${id}`, {
         method: "DELETE",
         headers: {
             "Authorization": "Bearer " + token
@@ -186,7 +187,7 @@ async function deletePlant(id) {
 async function getWeather() {
     const city = document.getElementById("weatherCity").value;
 
-    const res = await fetch(`http://127.0.0.1:3000/weather/${city}`);
+    const res = await fetch(`https://plant-manager-cad.onrender.com/weather/${city}`);
     const data = await res.json();
 
     const container = document.getElementById("weatherContainer");
